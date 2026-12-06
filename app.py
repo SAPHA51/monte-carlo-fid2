@@ -12,15 +12,18 @@ from scipy.interpolate import CubicSpline  # Importe l'interpolation par splines
 
 st.set_page_config(page_title="Monte Carlo Lab - ENSA FID2", page_icon="📈", layout="wide")  # Configure la page web
 
-CSS_STYLE = (  # Définit la feuille de style CSS personnalisée assortie au rapport LaTeX
+CSS_STYLE = (  # Définit la feuille de style CSS personnalisée avec un fond doux reposant
     "<style>"  # Ouvre la balise CSS injectée dans Streamlit
+    ".stApp {background: linear-gradient(180deg, #EEF3F8 0%, #E3ECF5 100%);}"  # Applique un fond bleu-gris doux à toute la page
+    "[data-testid='stHeader'] {background-color: rgba(238, 243, 248, 0.9);}"  # Harmonise la barre supérieure avec le nouveau fond
+    "[data-testid='stSidebar'] {background-color: #DFE7F1; border-right: 1px solid #C8D6E5;}"  # Donne un ton légèrement plus soutenu au panneau latéral
     ".hero-banner {background: linear-gradient(135deg, #003366 0%, #005599 100%); padding: 1.6rem 2rem; border-radius: 14px; color: white; margin-bottom: 1.4rem; box-shadow: 0 4px 14px rgba(0,51,102,0.18);}"  # Style de la bannière principale
     ".hero-title {font-size: 1.9rem; font-weight: 700; margin: 0; letter-spacing: 0.3px;}"  # Style du titre principal
     ".hero-sub {font-size: 0.98rem; opacity: 0.92; margin-top: 0.35rem;}"  # Style du sous-titre académique
-    "div[data-testid='stMetric'] {background-color: #F5F7FA; border-left: 5px solid #003366; padding: 14px 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);}"  # Style des cartes KPI
+    "div[data-testid='stMetric'] {background-color: #FFFFFF; border-left: 5px solid #003366; padding: 14px 16px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,51,102,0.08);}"  # Fait ressortir les cartes KPI en blanc sur le fond doux
     "div.stButton > button {background-color: #003366; color: white; border-radius: 8px; border: none; padding: 0.55rem 1.2rem; font-weight: 600; transition: 0.2s;}"  # Style des boutons d'action
     "div.stButton > button:hover {background-color: #990000; color: white;}"  # Couleur rouge ENSA au survol des boutons
-    ".info-card {background-color: #F5F7FA; border-radius: 10px; padding: 1rem 1.2rem; border: 1px solid #DCE3EC; margin-bottom: 1rem;}"  # Style des encadrés pédagogiques
+    ".info-card {background-color: #FFFFFF; border-radius: 10px; padding: 1rem 1.2rem; border: 1px solid #CBD5E1; margin-bottom: 1rem;}"  # Style des encadrés pédagogiques
     "</style>"  # Ferme la balise CSS
 )  # Clôture la définition du style CSS
 st.markdown(CSS_STYLE, unsafe_allow_html=True)  # Applique le thème CSS personnalisé à l'interface
